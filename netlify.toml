@@ -4,7 +4,7 @@
   functions = "netlify/functions"
 
 [functions]
-  included_files = ["node_modules/**", "public/novacomp-logo.png"]
+  included_files = ["node_modules/**", "public/novacomp-header.png"]
 
 [build.environment]
   NODE_VERSION = "22"

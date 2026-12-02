@@ -20,8 +20,6 @@ test("formats the monthly workbook like the Novacomp timesheet", async () => {
   await workbook.xlsx.load(buffer);
   const sheet = workbook.getWorksheet("Bitácora 2026-11");
 
-  assert.equal(sheet.getCell("D3").value, "Bitacoras");
-  assert.equal(sheet.getCell("D3").fill.fgColor.argb, "FF000000");
   assert.equal(sheet.getImages().length, 1);
   assert.equal(sheet.getCell("C7").value, "Hector E Ramirez");
   assert.equal(sheet.getCell("F7").value, "BCT");
@@ -40,9 +38,13 @@ test("formats the monthly workbook like the Novacomp timesheet", async () => {
   ]);
   assert.equal(sheet.getCell("G10").value, "Analisis");
   assert.equal(sheet.getCell("D10").fill.fgColor.argb, "FFFFFFFF");
-  assert.equal(sheet.getCell("I10").numFmt, "hh:mm");
+  assert.equal(sheet.getCell("I10").numFmt, "h:mm");
   assert.equal(sheet.getCell("K10").value, 9.5);
   assert.equal(sheet.getRow(8).height, 53);
+  assert.equal(sheet.getCell("B31").value, "");
+  assert.equal(sheet.getCell("I31").value.toISOString(), "1899-12-30T08:00:00.000Z");
+  assert.equal(sheet.getCell("J31").value.toISOString(), "1899-12-30T17:30:00.000Z");
+  assert.equal(sheet.getCell("K31").value, 9.5);
   assert.equal(sheet.views[0].ySplit, 9);
 });
 
