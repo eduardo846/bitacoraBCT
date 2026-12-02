@@ -20,13 +20,39 @@ const RECORD_FIELDS = [
 ];
 
 const ACTIVITIES = [
+  "Analisis",
+  "Diseño",
+  "Programación",
+  "Pruebas Unitarias",
+  "Puesta en Marcha",
+  "Almuerzo",
+  "Administrativo Nova",
+  "Vacaciones",
+  "Reunión seguimiento",
+  "Traslado",
+  "Reunión",
+  "Preparar ambiente pruebas",
+  "Documentación",
+  "Correcciones Pruebas de Aceptación",
+  "Feriado",
+  "Permiso",
+  "Capacitacion",
+  "Revision Sistema",
+  "Carga Datos",
+  "Compilacion Formas",
+  "Fin de Semana",
   "Desarrollo",
   "Reuniones",
-  "Almuerzo",
   "Cita Médica",
   "Vacaciones o Feriado",
   "Soporte",
   "Otro"
+];
+
+const PROJECTS = [
+  "Migracion Coopeande 1.6",
+  "Administrativo Nova",
+  "Otros NovaComp"
 ];
 
 const PAGE_SIZE = 12;
@@ -65,10 +91,10 @@ function formatHours(value) {
 }
 
 function activityClass(activity) {
-  if (activity === "Vacaciones o Feriado") return "row-leave";
+  if (["Vacaciones", "Feriado", "Vacaciones o Feriado"].includes(activity)) return "row-leave";
   if (activity === "Almuerzo") return "row-meal";
   if (activity === "Cita Médica") return "row-appointment";
-  if (activity === "Reuniones") return "row-meeting";
+  if (["Reunión", "Reuniones", "Reunión seguimiento"].includes(activity)) return "row-meeting";
   return "row-work";
 }
 
@@ -751,9 +777,13 @@ export default function App() {
                 value={recordForm.proyecto}
                 maxLength={160}
                 placeholder="Ej. KASH / MSN-3012"
+                list="project-options"
                 required
                 onChange={updateRecordField}
               />
+              <datalist id="project-options">
+                {PROJECTS.map((project) => <option key={project} value={project} />)}
+              </datalist>
             </div>
             <div className="field">
               <label htmlFor="pais">País</label>
