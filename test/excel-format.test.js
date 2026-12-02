@@ -48,13 +48,13 @@ test("formats the monthly workbook like the Novacomp timesheet", async () => {
   assert.equal(sheet.views[0].ySplit, 9);
 });
 
-test("marks mixed workbook metadata as Varios", async () => {
+test("keeps the template client and residence country for mixed entries", async () => {
   const entries = ["BCT", "Novacomp"].map((cliente, index) => ({
     consultor: `Consultor ${index + 1}`,
     fecha: `2026-11-${String(index + 1).padStart(2, "0")}`,
     cliente,
     proyecto: "Proyecto",
-    pais: "Colombia",
+    pais: index === 0 ? "Costa Rica" : "Argentina",
     actividad: "Analisis",
     descripcion: "Actividad",
     horaInicio: "08:00",
@@ -67,6 +67,6 @@ test("marks mixed workbook metadata as Varios", async () => {
   const sheet = workbook.getWorksheet("Bitácora 2026-11");
 
   assert.equal(sheet.getCell("C7").value, "Varios");
-  assert.equal(sheet.getCell("F7").value, "Varios");
+  assert.equal(sheet.getCell("F7").value, "BCT");
   assert.equal(sheet.getCell("I7").value, "Colombia");
 });
